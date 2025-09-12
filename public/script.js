@@ -1,17 +1,10 @@
-let chave = "15f4c2a76c7f8e666d5c5bcdc8a1240f";
-
-function cliquenobotao(){
+const cliquenobotao =() =>{
 let cidade = document.querySelector(".input-cidade").value
 
-if(cidade === ""){
-    console.log('em branco');
-}else{
-    buscarcidade(cidade);
+if(!cidade){
+    alert("Digite uma cidade");
+    return;
 }
-
-//console.log(cidade);
-
-
 
 buscarcidade(cidade);
 }
@@ -19,20 +12,21 @@ buscarcidade(cidade);
 //https://api.openweathermap.org/data/2.5/weather?q={city name}&appid={API key}&lang=(pt-br)&units=metric
 
 async function buscarcidade(cidade) {
-    let dados = await fetch(
-        "https://api.openweathermap.org/data/2.5/weather?q=" + 
-        cidade +
-        "&appid=" +
-        chave +
-        "&lang=(pt_br)&units=metric")
-        .then(res => res.json())
+    try{
+        const resposta = await fetch(`api/previsao?cidade=${cidade}`);
+        const dados = await resposta.json();
 
-        console.log(dados)
-        console.log(dados.main.temp)
-        console.log(dados.main.temp)
-        //console.log(dados.main.)
+    if(resposta.status !== 200){
+        alert("erro", (dados.erro || "cidade não encontrada"));
+        return;
+    }
 
-        colocarnatela(dados);
+    colocarnatela(dados);
+
+    }catch(erro){
+        alert("Erro ao conectar ao servidor")
+        console.erro(erro)
+    }
         
         
 }
