@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap');
 
-/* 🎨 Variáveis globais para tema escuro */
 :root {
     --fonte-principal: 'Roboto Slab', serif;
 
@@ -15,7 +14,6 @@
     --cor-ativo: #080808;
 }
 
-/* 🔄 Reset básico e estilo global */
 * {
     margin: 0;
     padding: 0;
@@ -26,7 +24,7 @@
     background-color: var(--cor-fundo);
 }
 
-/* 🌐 Container principal */
+
 .principal {
     display: flex;
     justify-content: center;
@@ -35,7 +33,7 @@
     width: 100vw;
 }
 
-/* 📦 Caixa principal */
+
 .caixa-maior {
     background-color: var(--cor-caixa-opacidade);
     width: 95%;
@@ -45,7 +43,7 @@
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
 }
 
-/* 🏷️ Título */
+
 .titulo {
     text-transform: uppercase;
     margin: 2rem 0;
@@ -55,7 +53,7 @@
     opacity: 0.9;
 }
 
-/* 🔍 Input de cidade */
+
 .input-cidade {
     border: none;
     outline: none;
@@ -67,7 +65,7 @@
     margin-bottom: 2rem;
 }
 
-/* 🔘 Botão pesquisar */
+
 .pesquisar {
     padding: 0.75rem 1.5rem;
     border-radius: 2rem;
@@ -86,7 +84,7 @@
     background-color: var(--cor-ativo);
 }
 
-/* 📊 Caixa com dados */
+
 .caixa-menor {
     display: flex;
     flex-direction: row;
@@ -96,7 +94,7 @@
     flex-wrap: wrap;
 }
 
-/* 🌡️ Informações climáticas */
+
 .cidade,
 .tempo,
 .descricao,
